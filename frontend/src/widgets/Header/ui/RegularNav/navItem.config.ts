@@ -18,7 +18,6 @@ export const navItemConfig = {
     homes: {
         speed: 4,
         lottieMargins: {
-            mobile: { mb: 2 },
             desktop: { mb: 4, mr: -4 }
         },
         skeletonMargins: {

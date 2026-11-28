@@ -19,8 +19,8 @@
 
     @include layout($is-header-collapsed: false) {
       position: static;
-      height: calc(100dvh - 80px);
-      padding: 18px 12px 20px;
+      height: calc(100dvh - 94px);
+      padding: 24px 12px 20px;
     }
 
     @include layout($is-hub: false, $is-header-collapsed: true) {

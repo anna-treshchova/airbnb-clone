@@ -3,7 +3,7 @@ export const navRoutesConfig = [
         id: 'homes',
         label: 'Homes',
         path: '/',
-        animationPath: '/animations/house-flip.json',
+        animationPath: '/animations/house-flip.lottie',
         iconSize: 42,
         width: { mob: 45, desk: 90 }
     },

@@ -59,7 +59,7 @@ export const LottieIcon = forwardRef<DotLottie, LottieIconProps>(({
                     loop={false}
                     autoplay={false}
                     renderConfig={{
-                        devicePixelRatio: 3,
+                        devicePixelRatio: window.devicePixelRatio || 1,
                     }}
                 />
             </div>

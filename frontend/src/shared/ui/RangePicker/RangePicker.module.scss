@@ -30,7 +30,7 @@
 
   &:global(.ant-slide-up-leave),
   &:global(.ant-slide-up-leave-active) {
-    animation: rangePopupLeave 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0.15s forwards !important;
+    animation: rangePopupLeave 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards !important;
   }
 }
 

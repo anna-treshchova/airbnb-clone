@@ -18,10 +18,11 @@ export const navItemConfig = {
     homes: {
         speed: 4,
         lottieMargins: {
+            mobile: { mb: -2, mr: 2 },
             desktop: { mb: 4, mr: -4 }
         },
         skeletonMargins: {
-            mobile: { ml: 2 },
+            mobile: { ml: 5, mb: 2 },
             desktop: { ml: 3, mb: 2 }
         }
     },
@@ -31,7 +32,7 @@ export const navItemConfig = {
             desktop: { mb: 2, mr: -8},
         },
         skeletonMargins: {
-            mobile: { ml: 3 },
+            mobile: { ml: 3, mb: 2 },
             desktop: { ml: 4, mt: 4, mb: 6 }
         },
         itemMargins: {
@@ -41,7 +42,7 @@ export const navItemConfig = {
     services: {
         speed: 1.6,
         lottieMargins: {
-            mobile: { mb: 6 },
+            mobile: { mb: 2 },
             desktop: { mb: 6, mr: -2 },
         },
         skeletonMargins: {

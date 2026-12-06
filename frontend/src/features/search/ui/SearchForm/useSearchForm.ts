@@ -1,11 +1,9 @@
-import { useMemo } from 'react';
+import { useMemo, useState, useCallback } from 'react';
 
 import { EMPTY_ARRAY } from '@/shared/constants/empty';
+import { selectIsMobile, selectUIActions, useUIStore } from '@/shared/model/uiStore';
 
-import {
-    useGetDestinationsQuery,
-    type Destination
-} from '@/entities/destinations';
+import { useGetDestinationsQuery, type Destination } from '@/entities/destinations';
 
 import { getDestLabel } from '../../lib';
 import {
@@ -15,20 +13,32 @@ import {
     selectSearchFormActions,
     type FormState,
     type FormActions,
+    type SearchFieldName,
 } from '../../model';
+
+
+type ActiveField = SearchFieldName | null;
+type HandleFieldOpenChange = (field: SearchFieldName, open: boolean) => void;
 
 interface SearchFormReturn {
     formState: FormState;
     guests: number;
     destinations: Destination[];
+    activeField: ActiveField;
     setFields: FormActions['setFields'];
     setGuestCategory: FormActions['setGuestCategory'];
     resetFormState: FormActions['resetFormState'];
+    handleFieldOpenChange: HandleFieldOpenChange;
 }
 
 export const useSearchForm = (): SearchFormReturn => {
     const { data } = useGetDestinationsQuery();
     const destinations = data ?? EMPTY_ARRAY;
+
+    const [activeField, setActiveField] = useState<ActiveField>(null);
+
+    const isMobile = useUIStore(selectIsMobile);
+    const { setHeaderOverlay } = useUIStore(selectUIActions);
 
     const formState = useSearchFormStore(selectFormState);
     const guests = useSearchFormStore(selectGuests);
@@ -48,6 +58,13 @@ export const useSearchForm = (): SearchFormReturn => {
         return getDestLabel(destinations, destination.id);
     }, [destinations, destination]);
 
+    const handleFieldOpenChange: HandleFieldOpenChange = useCallback((field, open) => {
+        if (!isMobile) return;
+
+        setActiveField(open ? field : null);
+        setHeaderOverlay(open)
+    }, [isMobile]);
+
     return {
         formState: {
             ...formState,
@@ -55,8 +72,10 @@ export const useSearchForm = (): SearchFormReturn => {
         },
         guests,
         destinations,
+        activeField,
         setFields,
         setGuestCategory,
         resetFormState,
+        handleFieldOpenChange,
     }
 }

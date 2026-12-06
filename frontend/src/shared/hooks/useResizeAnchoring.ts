@@ -30,9 +30,9 @@ export const useResizeAnchoring = (
     useEffect(() => {
         if (!items?.length || resizeObserverWindow === 0) return;
 
-        const dvh = window.visualViewport?.height ?? window.innerHeight;
-        const marginTopResize = Math.round(dvh * 0.3);
-        const marginBottomResize = Math.round(marginTopResize + resizeObserverWindow - dvh);
+        const viewportHeight = window.innerHeight;
+        const marginTopResize = Math.round(viewportHeight * 0.3);
+        const marginBottomResize = Math.round(marginTopResize + resizeObserverWindow - viewportHeight);
 
         const resizeObserver = new IntersectionObserver((entries) => {
             const firstEntry = entries.find(entry => entry.isIntersecting);

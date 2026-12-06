@@ -14,4 +14,13 @@
   }
 
   @include no-transitions;
+
+  @media (max-width: 767px) {
+    padding-bottom: $bottom-tab-bar-height;
+
+    @include layout($page-type: 'details') {
+      padding-bottom: 0;
+    }
+  }
+
 }

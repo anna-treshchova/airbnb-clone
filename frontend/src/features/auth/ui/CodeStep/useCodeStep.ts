@@ -146,6 +146,7 @@ export const useCodeStep = (): UseCodeStepReturn => {
 
         try {
             await sendCode(email).unwrap();
+            setCodeValue('');
             setSuccessAlertVisible(true);
         } catch {
             // Handled globally / via Redux slice

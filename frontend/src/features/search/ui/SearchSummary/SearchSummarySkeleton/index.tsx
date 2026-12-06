@@ -2,14 +2,14 @@ import { getPageContext } from '@/shared/lib/page-context';
 import SearchIcon from '@/shared/assets/icons/search.svg?react';
 import homeImage from '@/shared/assets/img/home.avif';
 
-import type { FormFieldConfig } from '../../../model';
+import type { SearchFieldConfig } from '../../../model';
 import styles from './SearchSummarySkeleton.module.scss';
 
 interface SummarySkeletonProps {
-    formFieldsConfig: FormFieldConfig
+    searchFieldsConfig: SearchFieldConfig;
 }
 
-export const SearchSummarySkeleton = ({ formFieldsConfig }: SummarySkeletonProps) => {
+export const SearchSummarySkeleton = ({ searchFieldsConfig }: SummarySkeletonProps) => {
     const { pathname, search } = window.location;
     const { isHub } = getPageContext(pathname, search);
 
@@ -24,7 +24,7 @@ export const SearchSummarySkeleton = ({ formFieldsConfig }: SummarySkeletonProps
                 <img src={homeImage} alt='Home' />
 
                 <div className={styles.fields}>
-                    {Object.values(formFieldsConfig).map((field) => (
+                    {Object.values(searchFieldsConfig).map((field) => (
                         <div key={field.label} className={styles.field}>
                             <span>
                                 {isHub ? field.scrolledText : field.emptySearchText}

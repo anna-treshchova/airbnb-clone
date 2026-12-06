@@ -1,4 +1,4 @@
-.codeStep{
+.codeStep {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -38,12 +38,18 @@ h1 {
   letter-spacing: 0.2px;
   background-color: #222222;
   border-radius: 12px;
-  margin-top: auto;
+  margin-top: 28px;
   cursor: pointer;
+  will-change: opacity;
   transition: background-color 0.3s cubic-bezier(0.2,0,0,1),
               color 0.2s cubic-bezier(0.2,0,0,1),
               box-shadow 0.2s cubic-bezier(0.2,0,0,1),
-              opacity 0.2s cubic-bezier(0.2,0,0,1);
+              opacity .15s cubic-bezier(0.2,0,0,1),
+              visibility 0s .15s;
+
+  @media (min-width: 768px) {
+    margin-top: auto;
+  }
 
   &:disabled {
     cursor: not-allowed;
@@ -54,12 +60,21 @@ h1 {
     color: #c1c1c1;
   }
 
-  &:hover:not(:disabled) {
+  @media(hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      background-color: #000000;
+    }
+  }
+
+
+  &:active:not(:disabled) {
     background-color: #000000;
   }
 
   :global([data-code-empty='false']) & {
     opacity: 1;
     visibility: visible;
+    transition-delay: 0s;
   }
 }
+

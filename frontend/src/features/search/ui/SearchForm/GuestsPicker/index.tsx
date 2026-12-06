@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 
-import { useUIStore, selectIsMobile } from '@/shared/model/uiStore';
+import { useUIStore, selectIsMobile, selectIsHeaderCollapsed } from '@/shared/model/uiStore';
 import { CounterRow } from '@/shared/ui/CounterRow';
-import { PopoverButton } from '@/shared/ui/PopoverButton';
+import { Popover, type PopoverProps } from '@/shared/ui/Popover';
 import { pluralize } from '@/shared/lib/text';
 
 import type { GuestCategories } from '@/entities/search';
@@ -14,15 +14,18 @@ import styles from './GuestsPicker.module.scss';
 interface GuestsPickerProps {
     guestCategories: GuestCategories;
     guests: number;
-    handleChange: FormActions['setGuestCategory']
+    handleChange: FormActions['setGuestCategory'];
+    onOpenChange: PopoverProps['onOpenChange'];
 }
 
 export const GuestsPicker = ({
     guestCategories,
     guests,
-    handleChange
+    handleChange,
+    onOpenChange,
 }: GuestsPickerProps) => {
     const isMobile = useUIStore(selectIsMobile);
+    const isHeaderCollapsed = useUIStore(selectIsHeaderCollapsed);
 
     const { infants, pets } = guestCategories;
 
@@ -53,11 +56,13 @@ export const GuestsPicker = ({
 
     return (
         <div className={styles.guestsPicker}>
-            <PopoverButton
+            <Popover
                 content={popoverContent}
                 placeholder='Add guests'
                 value={label}
                 maxValueWidth={isMobile ? '100%' : '124px'}
+                shouldClose={isHeaderCollapsed}
+                onOpenChange={onOpenChange}
             />
         </div>
     )

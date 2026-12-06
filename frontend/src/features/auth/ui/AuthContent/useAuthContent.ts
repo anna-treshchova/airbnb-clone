@@ -1,7 +1,9 @@
 import { useSelector, useDispatch } from 'react-redux';
 
-import { useDelayedExit } from '@/shared/hooks/useDelayedExit';
 import { useUIStore, selectIsMobile } from '@/shared/model/uiStore';
+import { useDelayedExit } from '@/shared/hooks/useDelayedExit';
+import { usePageContext } from '@/shared/hooks/usePageContext';
+import { PAGE_TYPES } from '@/shared/lib/page-context';
 
 import {
     useAuthStore,
@@ -21,39 +23,63 @@ import {
 
 import { AUTH_STEPS, type AuthStep } from '../../constants';
 
+const ALERT_SHADOW_TOP = 40;
+const ALERT_HIDE_BUFFER = 5;
+
 const errorAlertOffset = {
     desktop: {
-        hidden: 100,
+        hidden: `calc(100% + ${ALERT_SHADOW_TOP}px + ${ALERT_HIDE_BUFFER}px)`,
         visible: {
-            email: -18,
+            email: '-18px',
             code: {
-                empty: -48,
-                started: -96
+                empty: '-48px',
+                started: '-96px'
             }
         }
     },
     mobile: {
-        hidden: 60,
-        visible: -40
+        hidden: {
+            withTabBar: '100%',
+            withoutTabBar: `calc(100% + ${ALERT_SHADOW_TOP}px + ${ALERT_HIDE_BUFFER}px)`
+        },
+        visible: {
+            withTabBar: '-100px',
+            withoutTabBar: '-60px'
+        }
     }
 } as const;
 
 const successAlertOffset = {
-    hidden: 60,
-    visible: -40
+    hidden: {
+        withTabBar: '100%',
+        withoutTabBar: `calc(100% + ${ALERT_SHADOW_TOP}px + ${ALERT_HIDE_BUFFER}px)`
+    },
+    visible: {
+        withTabBar: '-100px',
+        withoutTabBar: '-60px'
+    }
 } as const;
 
+type GetErrorOffsetParams = {
+    isMobile: boolean;
+    hasTabBar: boolean;
+    isVisible: boolean;
+    step: AuthStep;
+    isCodeEmpty: boolean;
+}
 
-const getErrorAlertOffset = (
-    isMobile: boolean,
-    isVisible: boolean,
-    step: AuthStep,
-    isCodeEmpty: boolean
-) => {
+const getErrorAlertOffset = ({
+    isMobile,
+    hasTabBar,
+    isVisible,
+    step,
+    isCodeEmpty
+}: GetErrorOffsetParams) => {
     if (isMobile) {
-        return isVisible
-            ? errorAlertOffset.mobile.visible
-            : errorAlertOffset.mobile.hidden;
+        const visibilityKey = isVisible ? 'visible' : 'hidden';
+        const tabBarKey = hasTabBar ? 'withTabBar' : 'withoutTabBar';
+
+        return errorAlertOffset.mobile[visibilityKey][tabBarKey];
     }
 
     if (!isVisible) {
@@ -69,13 +95,28 @@ const getErrorAlertOffset = (
         : errorAlertOffset.desktop.visible.code.started;
 }
 
+type GetSuccessOffsetParams = {
+    isVisible: boolean;
+    hasTabBar: boolean;
+}
+
+const getSuccessAlertOffset = ({
+    isVisible,
+    hasTabBar
+}: GetSuccessOffsetParams) => {
+    const visibilityKey = isVisible ? 'visible' : 'hidden';
+    const tabBarKey = hasTabBar ? 'withTabBar' : 'withoutTabBar';
+
+    return successAlertOffset[visibilityKey][tabBarKey];
+}
+
 interface AuthContentReturn {
     step: AuthStep;
     isMobile: boolean;
     isCodeEmpty: boolean;
 
     errorYOffset: ReturnType<typeof getErrorAlertOffset>;
-    successYOffset: typeof successAlertOffset[keyof typeof successAlertOffset],
+    successYOffset: ReturnType<typeof getSuccessAlertOffset>,
 
     uiErrorMessage: ErrorMessageByStep
     uiErrorAlertVisible: boolean;
@@ -86,6 +127,7 @@ interface AuthContentReturn {
 
 export const useAuthContent = (): AuthContentReturn => {
     const dispatch = useDispatch();
+    const { pageType } = usePageContext();
 
     useAuthEffects();
 
@@ -100,24 +142,29 @@ export const useAuthContent = (): AuthContentReturn => {
         selectErrorMessageByStep(state, step)
     );
 
-    const uiErrorMessage = useDelayedExit(errorMessage, 500);
-    const uiErrorAlertVisible = useDelayedExit(isErrorAlertVisible, 500);
-    const uiSuccessAlertVisible = useDelayedExit(isSuccessAlertVisible, 500);
+    const uiErrorMessage = useDelayedExit(errorMessage, 600);
+    const uiErrorAlertVisible = useDelayedExit(isErrorAlertVisible, 600);
+    const uiSuccessAlertVisible = useDelayedExit(isSuccessAlertVisible, 600);
 
     const clearError = () => {
         dispatch(setError(null));
     }
 
     const isCodeEmpty = codeValue.length === 0;
-
-    const errorYOffset = getErrorAlertOffset(
+    const hasTabBar = pageType !== PAGE_TYPES.details;
+    
+    const errorYOffset = getErrorAlertOffset({
         isMobile,
-        isErrorAlertVisible && !!errorMessage,
+        hasTabBar,
+        isVisible: isErrorAlertVisible && !!errorMessage,
         step,
-        isCodeEmpty,
-    )
+        isCodeEmpty
+    })
 
-    const successYOffset = successAlertOffset[isSuccessAlertVisible ? 'visible' : 'hidden'];
+    const successYOffset = getSuccessAlertOffset({
+        isVisible: isSuccessAlertVisible,
+        hasTabBar
+    });
 
     return {
         step,

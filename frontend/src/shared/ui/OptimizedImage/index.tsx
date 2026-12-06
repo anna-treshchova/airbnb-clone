@@ -16,6 +16,7 @@ export const OptimizedImage = ({
     variant,
     alt = 'Hotel image',
     onReady,
+    fetchPriority,
     ...props
 }: OptimizedImageProps) => {
 
@@ -36,10 +37,15 @@ export const OptimizedImage = ({
         onReady?.();
     }
 
+    const fetchPriorityProps = fetchPriority
+        ? { fetchpriority: fetchPriority }
+        : {};
+
     return (
         <div className={styles.imageWrapper}>
             <img
                 {...props}
+                {...fetchPriorityProps}
                 className={`${styles.image} ${isLoaded ? styles.visible : ''}`}
                 src={defaultSrc}
                 srcSet={srcSet}

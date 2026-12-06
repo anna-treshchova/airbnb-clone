@@ -9,6 +9,7 @@ import { useHeader, IntroProvider, useIntroContext } from '../model';
 
 import { RegularNav } from './RegularNav';
 import { CompactNav } from './CompactNav';
+import { BottomTabBar } from './BottomTabBar';
 import { Logo } from './Logo';
 
 import styles from './Header.module.scss';
@@ -67,7 +68,7 @@ const HeaderBase = () => {
                     compactNavSlot={<CompactNav />}
                 />
 
-                <div className={styles.userWrapper}>
+                <div className={styles.userMenuWrapper}>
                     {data.me && (
                         <Avatar
                             id={data.me.id}
@@ -76,12 +77,14 @@ const HeaderBase = () => {
                     )}
                     <UserMenu me={data.me} />
                 </div>
+                <div className={styles.overlay} onClick={onOverlayClick} />
             </header>
 
             <div className={styles.topBackground} />
             <div className={styles.spacer}/>
             <div className={styles.shadowLine}/>
-            <div className={styles.overlay} onClick={onOverlayClick} />
+
+            <BottomTabBar me={data.me} />
         </div>
     )
 }

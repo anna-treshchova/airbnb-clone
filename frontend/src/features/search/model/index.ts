@@ -1,9 +1,11 @@
 export * from './searchFormSelectors';
 
 export {
-    FORM_FIELDS_CONFIG,
-    type FormFieldConfig,
-    type FormFieldLabels
+    SEARCH_FIELDS_CONFIG,
+    SEARCH_FIELD_NAMES,
+    type SearchFieldConfig,
+    type SearchFieldName,
+    type SearchFieldLabel,
 } from './search.config';
 
 export {

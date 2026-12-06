@@ -20,7 +20,9 @@
   align-items: center;
   justify-content: flex-end;
 
-  &:hover { color: #222222; }
+  &.active span {
+    color: #222222;
+  }
 
   &::after {
     content: '';
@@ -56,12 +58,17 @@
     align-items: flex-end;
     width: 100%;
 
-    &:hover {
+    &:hover span {
       color: #222222;
-      & > div { transform: scale(1.07); }
     }
 
-    &::after { width: calc(95%); }
+    &:hover > div {
+      transform: scale(1.07);
+    }
+
+    &::after {
+      width: calc(95%);
+    }
 
     @include layout($intro-status: 'ready') {
       &::after {
@@ -74,10 +81,12 @@
     }
 
     @include layout($intro-status: 'done') {
-      &.active {
+      &.active span {
         color: #222222;
         font-weight: 600;
-        &::after { opacity: 1; }
+      }
+      &.active::after {
+        opacity: 1;
       }
     }
   }

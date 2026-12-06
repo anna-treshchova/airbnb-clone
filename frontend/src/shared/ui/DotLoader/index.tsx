@@ -1,4 +1,4 @@
-import styles from './DotLoader.module.scss'
+import styles from './DotLoader.module.scss';
 
 type DotLoaderProps = {
     color?: 'gray' | 'white';

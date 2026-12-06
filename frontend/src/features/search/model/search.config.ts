@@ -1,23 +1,27 @@
-export const FORM_FIELDS_CONFIG = {
-    destination: {
+export const SEARCH_FIELD_NAMES = {
+    DESTINATION: 'destination',
+    DATES: 'dates',
+    GUESTS: 'guests',
+} as const;
+
+export const SEARCH_FIELDS_CONFIG = {
+    [SEARCH_FIELD_NAMES.DESTINATION]: {
         label: 'Where',
         scrolledText: 'Anywhere',
         emptySearchText: 'Hotels nearby'
     },
-    dates: {
+    [SEARCH_FIELD_NAMES.DATES]: {
         label: 'When',
         scrolledText: 'Anytime',
         emptySearchText: 'Any week'
     },
-    guests: {
+    [SEARCH_FIELD_NAMES.GUESTS]: {
         label: 'Who',
         scrolledText: 'Add guests',
         emptySearchText: 'Add guests'
     }
 } as const;
 
-export type FormFieldConfig = typeof FORM_FIELDS_CONFIG;
-
-const formFieldLabels = Object.values(FORM_FIELDS_CONFIG).map(field => field.label);
-
-export type FormFieldLabels = typeof formFieldLabels[number];
+export type SearchFieldConfig = typeof SEARCH_FIELDS_CONFIG;
+export type SearchFieldName = keyof typeof SEARCH_FIELDS_CONFIG;
+export type SearchFieldLabel = typeof SEARCH_FIELDS_CONFIG[keyof typeof SEARCH_FIELDS_CONFIG]['label'];

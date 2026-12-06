@@ -21,8 +21,6 @@
       width: 100%;
       transition: border-color .2s ease-out;
       pointer-events: auto;
-
-      &:hover { border-color: #000000; }
       &:active { border-color: #000000; }
     }
 

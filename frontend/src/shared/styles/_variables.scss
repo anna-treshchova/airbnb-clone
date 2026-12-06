@@ -49,7 +49,7 @@ $line-height-5xl: 56px;
 /* Font tokens */
 $font-xs: #{$font-weight-light} #{$font-size-xs}/#{$line-height-xs} #{$font-family};
 $font-s: #{$font-weight-light} #{$font-size-s}/#{$line-height-s} #{$font-family};
-$font-sm: #{$font-weight-light} #{$font-size-sm}/#{$line-height-sm} #{$font-family};
+$font-sm: #{$font-weight-regular} #{$font-size-sm}/#{$line-height-sm} #{$font-family};
 $font-base: #{$font-weight-regular} #{$font-size-base}/#{$line-height-base} #{$font-family};
 $font-lg: #{$font-weight-regular} #{$font-size-lg}/#{$line-height-lg} #{$font-family};
 $font-xl: #{$font-weight-medium} #{$font-size-xl}/#{$line-height-xl} #{$font-family};
@@ -103,3 +103,6 @@ $header-desk-collapsed: 100px;
 
 $header-mob-expanded: 100dvh;
 $header-tab-expanded: 200px;
+
+/* Bottom Tab Bar */
+$bottom-tab-bar-height: 60px;

@@ -34,7 +34,7 @@ export const SearchSummary = forwardRef<
     const guests = calcGuests(guestCategories);
 
     const destContent = destLabel
-        ? `Homes in ${destLabel}`
+        ? `Hotels in ${destLabel}`
         : (isHub ? 'Anywhere' : 'Hotels nearby');
 
     const datesContent = formattedDates

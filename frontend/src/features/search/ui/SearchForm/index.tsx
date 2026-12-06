@@ -5,7 +5,7 @@ import { useUIStore, selectUIActions } from '@/shared/model/uiStore';
 
 import { mapFormStateToSearchParams, type SearchCriteria } from '@/entities/search';
 
-import { FORM_FIELDS_CONFIG } from '../../model';
+import { SEARCH_FIELDS_CONFIG, SEARCH_FIELD_NAMES } from '../../model';
 
 import { useSearchForm } from './useSearchForm';
 import { DestinationSelect } from './DestinationSelect';
@@ -20,9 +20,11 @@ export interface SearchFormProps {
     onSubmit: (searchParams: SearchCriteria) => void;
 }
 
-export const SearchForm = forwardRef<HTMLFormElement, SearchFormProps>(({
-    onSubmit
-}: SearchFormProps, ref) => {
+export const SearchForm = forwardRef<
+    HTMLFormElement,
+    SearchFormProps
+>(({ onSubmit }: SearchFormProps, ref) => {
+
     const navigate = useNavigate();
     const { setHeaderState } = useUIStore(selectUIActions);
 
@@ -30,9 +32,11 @@ export const SearchForm = forwardRef<HTMLFormElement, SearchFormProps>(({
         formState,
         guests,
         destinations,
+        activeField,
         setFields,
         setGuestCategory,
         resetFormState,
+        handleFieldOpenChange,
     } = useSearchForm();
 
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -56,26 +60,42 @@ export const SearchForm = forwardRef<HTMLFormElement, SearchFormProps>(({
             className={styles.form}
             onSubmit={handleSubmit}
         >
-            <Field label={FORM_FIELDS_CONFIG.destination.label}>
+            <Field
+                label={SEARCH_FIELDS_CONFIG.destination.label}
+                isActive={activeField === SEARCH_FIELD_NAMES.DESTINATION}
+            >
                 <DestinationSelect
                     destinations={destinations}
                     destination={formState.destination}
                     handleChange={setFields}
+                    onOpenChange={(open) =>
+                        handleFieldOpenChange(SEARCH_FIELD_NAMES.DESTINATION, open)
+                    }
                 />
             </Field>
 
-            <Field label={FORM_FIELDS_CONFIG.dates.label}>
+            <Field label={SEARCH_FIELDS_CONFIG.dates.label}>
                 <DateRangePicker
                     dates={formState.dates}
                     handleChange={setFields}
+                    onOpenChange={(open) =>
+                        handleFieldOpenChange(SEARCH_FIELD_NAMES.DATES, open)
+                    }
                 />
             </Field>
 
-            <Field label={FORM_FIELDS_CONFIG.guests.label}>
+            <Field
+                label={SEARCH_FIELDS_CONFIG.guests.label}
+                isActive={activeField === SEARCH_FIELD_NAMES.GUESTS}
+            >
                 <GuestsPicker
                     guestCategories={formState.guestCategories}
                     guests={guests}
-                    handleChange={setGuestCategory} />
+                    handleChange={setGuestCategory}
+                    onOpenChange={(open) =>
+                        handleFieldOpenChange(SEARCH_FIELD_NAMES.GUESTS, open)
+                    }
+                />
             </Field>
 
             <Footer handleClear={resetFormState} />

@@ -26,18 +26,18 @@ export const AuthContent = () => {
     } = useAuthContent();
 
     const errorAlertStyle: CSSPropertiesWithVars = {
-        '--error-y-offset': `${errorYOffset}px`
+        '--error-y-offset': errorYOffset
     }
 
     const successAlertStyle: CSSPropertiesWithVars = {
-        '--success-y-offset': `${successYOffset}px`
+        '--success-y-offset': successYOffset
     }
 
     const errorAlertContent = (
         <div
             className={styles.errorAlertWrapper}
             style={errorAlertStyle}
-            data-visible={uiErrorAlertVisible}
+            data-error-visible={uiErrorAlertVisible}
         >
             <ErrorAlert message={uiErrorMessage} onClick={clearError} />
         </div>
@@ -66,7 +66,7 @@ export const AuthContent = () => {
                 <div
                     className={styles.successAlertWrapper}
                     style={successAlertStyle}
-                    data-visible={uiSuccessAlertVisible}
+                    data-success-visible={uiSuccessAlertVisible}
                 >
                     <SuccessAlert message='New code sent' />
                 </div>

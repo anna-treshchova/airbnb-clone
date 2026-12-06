@@ -15,6 +15,10 @@ export default defineConfig({
            brotliSize: true,
        }),
     ].filter(Boolean),
+    server: {
+        host: true,
+        port: 5173,
+    },
     resolve: {
         alias: {
             '@': path.resolve('src'),

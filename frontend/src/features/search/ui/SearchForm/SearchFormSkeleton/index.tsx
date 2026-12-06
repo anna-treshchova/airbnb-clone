@@ -1,15 +1,15 @@
 import SearchIcon from '@/shared/assets/icons/search.svg?react';
-import type { FormFieldConfig } from '../../../model';
+import type { SearchFieldConfig } from '../../../model';
 import styles from './SearchFormSkeleton.module.scss';
 
 interface FormSkeletonProps {
-    formFieldsConfig: FormFieldConfig
+    searchFieldsConfig: SearchFieldConfig;
 }
 
-export const SearchFormSkeleton = ({ formFieldsConfig }: FormSkeletonProps) => {
+export const SearchFormSkeleton = ({ searchFieldsConfig }: FormSkeletonProps) => {
     return (
         <div className={styles.form}>
-            {Object.values(formFieldsConfig).map(({ label }) => (
+            {Object.values(searchFieldsConfig).map(({ label }) => (
                 <div key={label} className={styles.field}>
                     <span className={styles.label}>{label}</span>
                     <span className={styles.control} />

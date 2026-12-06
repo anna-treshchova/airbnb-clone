@@ -25,6 +25,7 @@ export const CodeStep = () => {
         handleVerifyCode
     } = actions;
 
+    console.log(isLoading)
     return (
         <div className={styles.codeStep}>
             <h1>Confirm it’s you</h1>
@@ -55,7 +56,10 @@ export const CodeStep = () => {
                 disabled={isContinueBlocked || isLoading}
                 onClick={() => handleVerifyCode(codeValue)}
             >
-                {isLoading ? <DotLoader color='white' /> : 'Continue'}
+                {isLoading
+                    ? <DotLoader color='white' />
+                    : <span>Continue</span>
+                }
             </button>
         </div>
     );

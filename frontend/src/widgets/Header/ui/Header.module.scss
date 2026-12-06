@@ -12,7 +12,6 @@
         @include layout($page-type: 'details', $self: true) {
             display: block;
         }
-
     }
 }
 
@@ -31,6 +30,9 @@
 .header {
     @media(max-width: 767px) {
         @include layout($is-header-collapsed: false) {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
             height: $header-mob-expanded;
             background-color: #f7f7f7;
 
@@ -69,7 +71,7 @@
     }
 }
 
-.userWrapper {
+.userMenuWrapper {
     display: none;
 
     @include layout($page-type: 'details') {
@@ -163,7 +165,7 @@
 .overlay {
     position: fixed;
     inset: 0;
-    background-color: rgba(0,0,0,0.5);
+    background-color: rgba(0,0,0,0.2);
     z-index: 10;
     opacity: 0;
     visibility: hidden;
@@ -187,7 +189,7 @@
         @media(max-width: 767px) {
             display: block;
             position: absolute;
-            top: 32px;
+            top: 26px;
             right: 20px;
             z-index: 4;
         }

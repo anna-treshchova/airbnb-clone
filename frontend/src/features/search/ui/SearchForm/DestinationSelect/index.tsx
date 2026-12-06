@@ -1,13 +1,17 @@
 import { useMemo } from 'react';
-import { Select } from '@/shared/ui/Select';
+
+import { Select, type SelectProps } from '@/shared/ui/Select';
+import { selectIsMobile, selectIsHeaderCollapsed, useUIStore } from '@/shared/model/uiStore';
+
+import type { Destination } from '@/entities/destinations';
 
 import type { FormActions, FormState } from '../../../model';
-import type { Destination } from '@/entities/destinations';
 
 interface DestinationSelectProps {
     destinations: Destination[];
     destination: FormState['destination'];
     handleChange: FormActions['setFields'];
+    onOpenChange: NonNullable<SelectProps['onOpenChange']>
 }
 
 type DestinationOption = {
@@ -20,8 +24,11 @@ type DestinationValue = DestinationOption | undefined;
 export const DestinationSelect = ({
     destinations,
     destination,
-    handleChange
+    handleChange,
+    onOpenChange,
 }: DestinationSelectProps) => {
+    const isMobile = useUIStore(selectIsMobile);
+    const isHeaderCollapsed = useUIStore(selectIsHeaderCollapsed);
 
     const options: DestinationOption[] = useMemo(() => {
        return destinations.map(d =>({
@@ -48,6 +55,9 @@ export const DestinationSelect = ({
             options={options}
             placeholder='Search destination'
 
+            isMobile={isMobile}
+            shouldClose={isHeaderCollapsed}
+
             labelInValue
             allowClear
             showSearch={{
@@ -55,6 +65,7 @@ export const DestinationSelect = ({
             }}
 
             onChange={onChange}
+            onOpenChange={onOpenChange}
         />
     )
 }

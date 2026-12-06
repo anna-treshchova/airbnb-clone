@@ -4,8 +4,9 @@
   margin-top: 24px;
   button {
     cursor: pointer;
-    text-decoration: underline;
+    color: inherit;
     font-weight: 500;
+    text-decoration: underline;
     transition: color .2s ease-out, text-decoration-thickness .1s ease;
 
     &:hover:not(.throttled) {

@@ -48,18 +48,18 @@ export const ALLOWED_ERRORS_BY_STEP = {
 export const AUTH_ERROR_MESSAGES = {
     [ERROR_CODES.EMAIL_REQUIRED]: 'Please enter your email address.',
     [ERROR_CODES.INVALID_EMAIL]: 'Please enter a valid email address.',
-    [ERROR_CODES.SESSION_LOST]: 'Session is no longer active. Please start over.',
-    [ERROR_CODES.CODE_SEND_FAILED]: 'Unable to send code. Please try again.',
+    [ERROR_CODES.SESSION_LOST]: 'Session is no longer active. Start over.',
+    [ERROR_CODES.CODE_SEND_FAILED]: 'Unable to send code. Try again.',
 
-    [ERROR_CODES.CODE_RESEND_DELAY]: 'Please wait 1 minute to request another code.',
-    [ERROR_CODES.INVALID_CODE]: 'Incorrect code. Please check and try again.',
+    [ERROR_CODES.CODE_RESEND_DELAY]: 'Wait 1 minute before requesting a code.',
+    [ERROR_CODES.INVALID_CODE]: 'Incorrect code. Check and try again.',
     [ERROR_CODES.TOO_MANY_ATTEMPTS]: 'Too many attempts. Request a new code.',
     [ERROR_CODES.CODE_EXPIRED]: 'This code has expired. Request a new one.',
-    [ERROR_CODES.CODE_VERIFICATION_FAILED]: 'Verification failed. Please try again later.',
+    [ERROR_CODES.CODE_VERIFICATION_FAILED]: 'Verification failed. Try again later.',
 
     [ERROR_CODES.NETWORK_ERROR]: 'Check your connection and try again.',
     [ERROR_CODES.SERVER_UNREACHABLE]: 'Something went wrong on our end. Try later.',
-    [ERROR_CODES.DEFAULT]: 'Something went wrong. Please try again.',
+    [ERROR_CODES.DEFAULT]: 'Something went wrong. Try again.',
 } as const;
 
 export const ERROR_MESSAGES = {

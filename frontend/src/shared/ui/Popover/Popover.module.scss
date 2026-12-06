@@ -1,0 +1,62 @@
+@use '@/shared/styles/variables' as *;
+
+.popover {
+    &.instantClose {
+        animation-duration: 0s !important;
+    }
+}
+
+.popoverButton {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font: $font-sm;
+    color: #bfbfbf;
+    width: 100%;
+
+    span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    :global(.ant-wave) {
+        display: none !important;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            color: #bfbfbf !important;
+            border-color: #4096ff !important;
+        }
+    }
+
+    @media (hover: none) {
+        &:global(.ant-btn):hover {
+            color: #bfbfbf !important;
+            border-color: #d9d9d9 !important;
+            background-color: #ffffff !important;
+        }
+    }
+
+    &:global(.ant-btn):active,
+    &:global(.ant-btn.ant-popover-open) {
+        color: #bfbfbf !important;
+        border-color: #4096ff !important;
+    }
+
+    &.hasValue {
+        color: #000000E0;
+
+        &:global(.ant-btn):hover,
+        &:global(.ant-btn):active,
+        &:global(.ant-btn.ant-popover-open) {
+            color: #000000E0 !important;
+        }
+    }
+}
+
+.arrowIcon {
+    color: #bfbfbf;
+    font-size: 12px;
+}

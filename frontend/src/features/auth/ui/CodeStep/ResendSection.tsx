@@ -5,9 +5,7 @@ interface ResendSectionProps {
     onClick: () => Promise<void>;
 }
 
-export const ResendSection = (
-    { isThrottled, onClick }: ResendSectionProps
-) => {
+export const ResendSection = ({ isThrottled, onClick }: ResendSectionProps) => {
     return (
         <div className={styles.resend}>
             <span>Didn’t get it? </span>

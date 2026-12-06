@@ -2,18 +2,54 @@
 
 .input {
   width: 180px;
-  font: $font-sm;
   color: #000000E0;
+  padding-block: 4px;
 
-  @media (min-width: 480px) { width: 240px;}
-  @media (min-width: 576px) { width: 300px }
-  @media (min-width: 768px) { width: 100% }
+  @media (hover: none) {
+    &:global(.ant-picker-outlined:hover) {
+      border-color: #d9d9d9;
+      background-color: #ffffff;
+    }
+  }
+
+  @media (max-width: 767px) {
+    :global(.ant-picker-clear) {
+      opacity: 1 !important;
+      inset-inline-end: 0 !important;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+    }
+
+    &:has(:global(.ant-picker-clear)) :global(.ant-picker-suffix) {
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 480px) { width: 240px; }
+  @media (min-width: 576px) { width: 300px; }
+  @media (min-width: 768px) { width: 100%; }
+}
+
+.mobileBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1040;
+  background: transparent;
 }
 
 .customDatePopup {
   top: 58px !important;
   left: 50% !important;
   transform: translateX(-50%) !important;
+
+  :global(.ant-picker-header-super-prev-btn),
+  :global(.ant-picker-header-super-next-btn) {
+    display: none !important;
+  }
 
   :global(.ant-picker-panels) {
     padding: 30px !important;
@@ -25,15 +61,15 @@
 
   &:global(.ant-slide-up-enter),
   &:global(.ant-slide-up-appear) {
-    animation: rangePopupEnter 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+    pointer-events: none !important;
+    animation: rangePopupEnter 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
   }
 
   &:global(.ant-slide-up-leave),
   &:global(.ant-slide-up-leave-active) {
-    animation: rangePopupLeave 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards !important;
+    animation: rangePopupLeave 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
   }
 }
-
 
 @media (max-width: 767px) {
   .customDatePopup {
@@ -42,15 +78,16 @@
     left: 50% !important;
     transform: translate(-50%, -50%) !important;
 
-    :global(.ant-picker-panel-container) {
-      border-radius: 26px !important;
+    :global(.ant-picker-panel:nth-child(2)) {
+      display: none !important;
     }
-    :global(.ant-picker-content th) {
-      font-weight: 500 !important;
+    :global(.ant-picker-panel:nth-child(1) .ant-picker-header-next-btn) {
+      visibility: visible !important;
+      display: inline-flex !important;
     }
 
-    :global(.ant-picker-panels) {
-      flex-direction: column !important;
+    :global(.ant-picker-panel-container) {
+      border-radius: 26px !important;
     }
 
     :global([class*='-arrow']) {
@@ -64,44 +101,6 @@
     &:global(.ant-slide-up-leave-active) {
       animation-duration: .1s !important;
       animation-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1) !important;
-    }
-  }
-}
-
-
-@media (max-width: 400px) {
-  .customDatePopup {
-    max-width: 290px;
-
-    :global(.ant-picker-panels) {
-      padding: 16px !important;
-    }
-
-    :global(.ant-picker-header) {
-      max-width: 258px;
-
-      button {
-        font-size: 12px !important;
-      }
-    }
-
-    :global(.ant-picker-content th) {
-      font-size: 12px !important;
-    }
-
-    :global(.ant-picker-content) {
-      width: 220px !important;
-    }
-
-    :global(.ant-picker-cell) {
-      padding: 2px 0 !important;
-    }
-
-    :global(.ant-picker-cell-inner) {
-      font-size: 12px !important;
-      width: 28px !important;
-      height: 28px !important;
-      line-height: 28px !important;
     }
   }
 }

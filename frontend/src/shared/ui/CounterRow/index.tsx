@@ -37,8 +37,8 @@ export const CounterRow = ({
                 min={min}
                 max={max}
                 value={value}
+                inputMode='none'
                 onChange={onChange}
-                controls={true}
                 className={styles.input}
             />
         </div>

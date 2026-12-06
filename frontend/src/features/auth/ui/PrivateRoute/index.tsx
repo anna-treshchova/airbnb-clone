@@ -1,4 +1,5 @@
-import { Navigate, Outlet } from 'react-router';
+import { Navigate, Outlet, useOutletContext } from 'react-router';
+import type { IntroOutletContext } from '@/shared/hooks/useContentIntro';
 import { useSelector } from 'react-redux';
 
 import { transformToErrorResponse } from '@/shared/lib/error-response';
@@ -30,6 +31,7 @@ const isServerError = (
 }
 
 export const PrivateRoute = () => {
+    const context = useOutletContext<IntroOutletContext>();
     const hasToken = useSelector(selectHasToken);
 
     const {
@@ -73,5 +75,5 @@ export const PrivateRoute = () => {
         )
     }
 
-    return <Outlet />
+    return <Outlet context={context} />
 }

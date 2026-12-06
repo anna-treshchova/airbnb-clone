@@ -7,11 +7,11 @@
   z-index: 1000;
 
   &[data-animation='entering'] {
-    animation: fadeIn .1s ease-out forwards;
+    animation: fadeIn .1s cubic-bezier(0.32, 0.72, 0, 1) both;
   }
 
   &[data-animation='exiting'] {
-    animation: fadeOut .15s ease-out forwards;
+    animation: fadeOut .1s cubic-bezier(0.32, 0.72, 0, 1) both;
   }
 }
 
@@ -22,7 +22,7 @@
   border-radius: 32px 32px 0 0;
 
   .overlay[data-animation='entering'] & {
-    animation: slideUp 0.3s cubic-bezier(0.28, 0.68, 0.36, 1) forwards;
+    animation: slideUp 0.45s cubic-bezier(0.05, 1.05, 0.55, 1) both;
   }
 }
 
@@ -40,6 +40,7 @@
 .content {
   display: flex;
   width: 100%;
+  height: 100%;
 }
 
 @media (min-width: 768px) {
@@ -52,13 +53,6 @@
     width: 480px;
     height: auto;
     border-radius: 32px;
-    .overlay[data-animation='entering'] & {
-      animation: slideUp 0.6s cubic-bezier(0.28, 0.68, 0.36, 1) forwards;
-    }
-  }
-
-  .content {
-    min-height: 360px;
   }
 }
 
@@ -73,6 +67,6 @@
 }
 
 @keyframes slideUp {
-  from { transform: translateY(70px); }
+  from { transform: translateY(40px); }
   to { transform: translateY(0); }
 }

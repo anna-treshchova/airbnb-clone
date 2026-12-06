@@ -6,9 +6,16 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
 
-  &:hover {
-    background: linear-gradient(to right, #e61f4f, #d80565);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: linear-gradient(to right, #e61f4f, #d80565);
+    }
+  }
+
+  &:active {
+    transform: scale(0.95);
   }
 
   .icon {

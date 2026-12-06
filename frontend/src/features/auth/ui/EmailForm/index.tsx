@@ -30,6 +30,7 @@ export const EmailForm = () => {
             <TextField
                 id='email'
                 label='Enter your email address'
+                autoCapitalize='none'
                 value={emailValue}
                 disabled={isLoading}
 

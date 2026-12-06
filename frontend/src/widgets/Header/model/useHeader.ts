@@ -1,4 +1,4 @@
-import {useState, useLayoutEffect, useRef } from 'react';
+import { useState, useLayoutEffect, useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import { useLocation, useNavigationType } from 'react-router';
 import { useShallow } from 'zustand/react/shallow';
@@ -113,7 +113,7 @@ export const useHeader = (): UseHeaderReturn => {
 
     // Custom Hooks
     useAuthModalTrigger(state);
-    useScrollLock(isMobile && !isHeaderCollapsed);
+    const lockedScrolly = useScrollLock(isMobile && !isHeaderCollapsed);
 
     // Effects
     useLayoutEffect(() => {
@@ -155,19 +155,25 @@ export const useHeader = (): UseHeaderReturn => {
         setMainContentLifted
     ]);
 
+    useEffect(() => {
+        if (!isHeaderCollapsed && isWIP && isMobile) {
+            setHeaderState({ isHeaderCollapsed: true })
+        }
+    }, [isWIP])
+
     //Handlers
     const expandHeader = () => {
         setHeaderState({
             isHeaderCollapsed: false,
             hasHeaderOverlay: true
         })
-
-        if (isMobile) {
-            window.scrollTo({ top: 0, behavior: 'instant' });
-        }
     }
 
     const collapseHeader = () => {
+        if (isMobile && lockedScrolly > 0) {
+            setIsNavHidden(true)
+            setAreNavIconsHidden(true)
+        }
         setHeaderState({ isHeaderCollapsed: true })
     }
 

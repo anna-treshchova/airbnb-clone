@@ -10,29 +10,51 @@
         height: auto;
     }
 
-    :global(.ant-select-selection-placeholder) {
+    @media (max-width: 767px) {
+        :global(.ant-select-clear) {
+            width: 36px;
+            height: 36px;
+            margin-top: -18px;
+            inset-inline-end: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+    }
+
+    :global(.ant-select-placeholder),
+    :global(.ant-select-content) {
         font: $font-sm;
     }
 
-    :global(.ant-select-selection-item) {
-        font: $font-sm;
-    }
-
-    :global(.ant-select-selection-search-input) {
+    :global(.ant-select-input) {
         font: $font-sm !important;
+        vertical-align: middle;
+    }
+
+    &:global(.ant-select-focused),
+    &:focus-within {
+        box-shadow: none !important;
     }
 }
 
-@media (max-width: 767px) {
-    .destinationDropdown :global(.ant-select-selector) {
-        border-color: #b0b0b0 !important;
+.popup {
+    @media (max-width: 767px) {
+        border-radius: 16px !important;
+        :global(.ant-select-item-option) {
+            border-radius: 10px;
+            min-height: 42px;
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+        }
+
+        :global(.ant-select-item-option-content) {
+            font: $font-sm;
+        }
+    }
+    &.instantClose {
+        animation-duration: 0s !important;
     }
 }
-
-
-
-
-
-
-
-

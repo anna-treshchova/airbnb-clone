@@ -4,7 +4,12 @@
   flex-direction: column;
   padding-bottom: 24px;
   width: 100%;
+  height: calc(100vh - 40px);
   overflow: hidden;
+
+  @media (min-width: 768px) {
+    height: 360px;
+  }
 }
 
 .slider {
@@ -17,12 +22,13 @@
   display: flex;
   width: 200%;
   height: 100%;
-  will-change: transform;
+  //will-change: transform ;
   transition: transform 0.4s cubic-bezier(0.45, 0, 0.15, 1);
 
   .step {
     padding-inline: 24px;
     width: 50%;
+    height: 100%;
     transition: opacity .15s ease-in-out;
     will-change: opacity;
 
@@ -59,9 +65,9 @@
 }
 
 .errorAlertWrapper {
-  position: absolute;
-  bottom: 0;
+  position: fixed;
   left: 50%;
+  bottom: 0;
   translate: -50% var(--error-y-offset);
   width: 100%;
   max-width: calc(100vw - 48px);
@@ -69,19 +75,21 @@
   opacity: 0;
   visibility: hidden;
   transition: translate 0.5s cubic-bezier(0.3, 1, 0.6, 1);
-  @media (min-width: 768px){
-    max-width: 400px;
-  }
 
-  &[data-visible='true'] {
+  &[data-error-visible='true'] {
     opacity: 1;
     visibility: visible;
+  }
+
+  @media (min-width: 768px){
+    max-width: 420px;
+    position: absolute;
   }
 }
 
 .successAlertWrapper {
   width: auto;
-  position: absolute;
+  position: fixed;
   bottom: 0;
   left: 50%;
   translate: -50% var(--success-y-offset);
@@ -90,13 +98,8 @@
   visibility: hidden;
   transition: translate 0.5s cubic-bezier(0.3, 1, 0.6, 1);
 
-  &[data-visible='true'] {
+  &[data-success-visible='true'] {
     opacity: 1;
     visibility: visible;
   }
 }
-
-
-
-
-

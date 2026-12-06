@@ -7,7 +7,7 @@ type SuccessAlertProps = {
 
 export const SuccessAlert = ({ message }: SuccessAlertProps) => {
     return (
-        <div className={styles.inner}>
+        <div className={styles.successAlert}>
             <CheckCircleFilled className={styles.icon}/>
             <span>{message}</span>
         </div>

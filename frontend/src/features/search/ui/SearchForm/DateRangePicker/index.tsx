@@ -1,4 +1,4 @@
-import { useUIStore, selectIsMobile, selectUIActions } from '@/shared/model/uiStore';
+import { useUIStore, selectIsMobile } from '@/shared/model/uiStore';
 import { RangePicker, type RangePickerProps } from '@/shared/ui/RangePicker';
 
 import type { DateStringRange } from '@/entities/search';
@@ -12,16 +12,19 @@ import {
 } from './dates.utils';
 
 type OnRangeChange = NonNullable<RangePickerProps['onChange']>;
-type OnRangeOpenChange = NonNullable<RangePickerProps['onOpenChange']>;
 
 interface DateRangePickerProps {
     dates: DateStringRange;
-    handleChange: FormActions['setFields']
+    handleChange: FormActions['setFields'];
+    onOpenChange: NonNullable<RangePickerProps['onOpenChange']>;
 }
 
-export const DateRangePicker = ({ dates, handleChange }: DateRangePickerProps) => {
+export const DateRangePicker = ({
+    dates,
+    handleChange,
+    onOpenChange
+}: DateRangePickerProps) => {
     const isMobile = useUIStore(selectIsMobile);
-    const { setHeaderOverlay } = useUIStore(selectUIActions);
 
     const dayjsDates = toDayjsDates(dates);
 
@@ -33,10 +36,6 @@ export const DateRangePicker = ({ dates, handleChange }: DateRangePickerProps) =
 
         const stringDates = toDayjsStrings(pickerDates);
         handleChange('dates', stringDates);
-    }
-
-    const onOpenChange: OnRangeOpenChange = (open) => {
-        if (isMobile) setHeaderOverlay(open)
     }
 
     return (

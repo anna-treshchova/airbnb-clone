@@ -4,12 +4,12 @@
 
 html, body {
   min-height: 100dvh;
-  background-color: $color-primary-100;
 }
 
 body {
   min-width: 320px;
   font-family: $font-family;
+  background-color: $color-primary-100;
   color: $color-text;
 }
 

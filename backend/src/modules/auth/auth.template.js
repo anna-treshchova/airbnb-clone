@@ -22,10 +22,10 @@ export const renderOtpMail = (code, date) => {
 
     const subject = `Your confirmation code is ${code}`
 
-    const html = `
+    const htmlContent = `
       <div style='${styles.container}'>
         <div style='${styles.logo}'>
-          <img src='cid:logo' alt='Airbnb' width='34' height='34'>
+          <img src='https://airbnb-clone-alpha-ashy.vercel.app/images/logo.png' alt='Airbnb' width='34' height='34'>
         </div>
         <h1 style='${styles.title}'>Here's your Airbnb code</h1>
         <p style='${styles.warning}'>Never share your code with anyone — Airbnb employees will never ask for it.</p>
@@ -35,5 +35,5 @@ export const renderOtpMail = (code, date) => {
       </div>
     `;
 
-    return { subject, html }
+    return { subject, htmlContent }
 }

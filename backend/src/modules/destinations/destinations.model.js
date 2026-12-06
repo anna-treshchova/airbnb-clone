@@ -1,7 +1,7 @@
 import { readJSONSync } from '#utils/db.js';
 import { PATHS } from '#config/paths.js';
 
-let destinationsCache = readJSONSync(PATHS.data.destinations) || [];
+let destinationsCache = readJSONSync(PATHS.destinations) || [];
 
 export const findAllDestinations = async () => {
     return destinationsCache;

@@ -95,8 +95,8 @@ export const sendVerificationCode = async (email, timezone, is12Hour) => {
         const dateFormat = is12Hour ? 'YYYY-MM-DD hh:mm:ss A' : 'YYYY-MM-DD HH:mm:ss';
         const date = dayjs().tz(timezone || 'UTC').format(dateFormat);
 
-        const { subject, html } = template.renderOtpMail(newVerification.code, date)
-        await sendMail({ to: email, subject, html });
+        const { subject, htmlContent } = template.renderOtpMail(newVerification.code, date)
+        await sendMail(email, subject, htmlContent);
 
         return newVerification;
 

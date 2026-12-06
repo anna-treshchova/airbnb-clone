@@ -1,8 +1,8 @@
 import { PATHS } from '#config/paths.js';
 import { readJSONSync, writeJSON } from '#utils/db.js';
 
-let verificationsCache = readJSONSync(PATHS.data.verifications) || [];
-let blacklistedTokensCache = readJSONSync(PATHS.data.blacklistedTokens) || [];
+let verificationsCache = readJSONSync(PATHS.verifications) || [];
+let blacklistedTokensCache = readJSONSync(PATHS.blacklistedTokens) || [];
 
 export const findVerification = async (email) => {
     return verificationsCache.find(v => v.email === email) || null;
@@ -24,20 +24,20 @@ export const createVerification = async (email, { code, expiresAt }) => {
     }
 
     verificationsCache.push(newRecord);
-    await writeJSON(PATHS.data.verifications, verificationsCache);
+    await writeJSON(PATHS.verifications, verificationsCache);
 
     return newRecord;
 }
 
 export const incrementVerificationAttempts = async (record) => {
     record.attempts++;
-    await writeJSON(PATHS.data.verifications, verificationsCache);
+    await writeJSON(PATHS.verifications, verificationsCache);
     return record.attempts;
 }
 
 export const deleteVerification = async (email) => {
     verificationsCache = verificationsCache.filter(v => v.email !== email);
-    await writeJSON(PATHS.data.verifications, verificationsCache);
+    await writeJSON(PATHS.verifications, verificationsCache);
 }
 
 export const findBlacklistedToken = async (token) => {
@@ -56,7 +56,7 @@ export const createBlacklistedToken = async (token, expiresAtMs) => {
 
     blacklistedTokensCache.push(newBlacklistedToken);
 
-    await writeJSON(PATHS.data.blacklistedTokens, blacklistedTokensCache);
+    await writeJSON(PATHS.blacklistedTokens, blacklistedTokensCache);
 }
 
 

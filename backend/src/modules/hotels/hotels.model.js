@@ -1,7 +1,7 @@
 import { readJSONSync } from '#utils/db.js';
 import { PATHS } from '#config/paths.js';
 
-let hotelsCache = readJSONSync(PATHS.data.hotels) || [];
+let hotelsCache = readJSONSync(PATHS.hotels) || [];
 
 export const findHotelById = async (id) => {
     return hotelsCache.find(h => h.id === id) || null;

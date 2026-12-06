@@ -1,6 +1,6 @@
 import { ERROR_CODES, ERROR_TO_HTTP_STATUS } from './error.constants.js';
 
-export const errorHandler = (err, req, res, next) => {
+export const errorHandler = (err, req, res, _next) => {
     const reqLine = `[${req.method} ${req.originalUrl}]`;
     const reqContext = err.context ? ` | Context: ${JSON.stringify(err.context)}`: '';
 

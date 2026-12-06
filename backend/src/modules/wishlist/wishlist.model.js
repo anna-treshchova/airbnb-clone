@@ -1,7 +1,7 @@
 import { PATHS } from '#config/paths.js';
 import { readJSONSync, writeJSON } from '#utils/db.js';
 
-let wishlistCache = readJSONSync(PATHS.data.wishlist) || [];
+let wishlistCache = readJSONSync(PATHS.wishlist) || [];
 
 export const findUserWishlist = async (userId) => {
     return wishlistCache.filter(item => item.userId === userId);
@@ -20,7 +20,7 @@ export const createWishlistItem = async (userId, itemId) => {
     }
     wishlistCache.push(newWishlistItem);
 
-    await writeJSON(PATHS.data.wishlist, wishlistCache);
+    await writeJSON(PATHS.wishlist, wishlistCache);
 }
 
 export const deleteWishlistItem = async (userId, itemId) => {
@@ -28,7 +28,7 @@ export const deleteWishlistItem = async (userId, itemId) => {
         item => !(item.userId === userId && item.itemId === itemId)
     );
 
-    await writeJSON(PATHS.data.wishlist, wishlistCache);
+    await writeJSON(PATHS.wishlist, wishlistCache);
 }
 
 

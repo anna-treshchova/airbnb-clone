@@ -2,7 +2,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { PATHS } from '#config/paths.js';
 import { readJSONSync, writeJSON } from '#utils/db.js';
 
-const usersCache = readJSONSync(PATHS.data.users) || [];
+const usersCache = readJSONSync(PATHS.users) || [];
 
 export const findUserById = async (id) => {
     return usersCache.find(u => u.id === id) || null;
@@ -22,7 +22,7 @@ export const createUser = async (email) => {
     }
     usersCache.push(newUser);
 
-    await writeJSON(PATHS.data.users, usersCache);
+    await writeJSON(PATHS.users, usersCache);
 
     return newUser;
 }

@@ -1,37 +1,23 @@
-import nodemailer from 'nodemailer';
-import { PATHS } from '#config/paths.js';
-
-let transporter;
-
-const getTransporter = () => {
-    if (transporter) return transporter;
-
-    transporter = nodemailer.createTransport({
-        service: 'gmail',
-        auth: {
-            user: process.env.EMAIL_USER,
-            pass: process.env.EMAIL_PASS
-        }
-    })
-    return transporter;
-}
-
-export const sendMail = async (options) => {
-    const { attachments = [], ...mailDetails } = options;
-
-    const defaultAttachments =  [
-        {
-            filename: 'logo.png',
-            path: PATHS.logo,
-            cid: 'logo'
-        }
-    ]
-
-    const transporter = getTransporter();
-
-    await transporter.sendMail({
-        from: process.env.EMAIL_USER,
-        ...mailDetails,
-        attachments: [...defaultAttachments, ...attachments ]
+export const sendMail = async (recipientEmail, subject, htmlContent) => {
+    const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST',
+        headers: {
+            'api-key': process.env.BREVO_API_KEY,
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            htmlContent,
+            sender: {
+                email: process.env.SENDER_EMAIL,
+                name: 'Airbnb Clone',
+            },
+            subject,
+            to: [{ email: recipientEmail }]
+        })
     });
+
+    if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(`Brevo API error (${response.status}): ${JSON.stringify(errorData)}`)
+    }
 }

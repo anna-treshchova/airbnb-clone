@@ -53,7 +53,7 @@ export const RangePicker = ({
 
                 classNames={{
                     popup: {
-                        root: styles.customDatePopup,
+                        root: styles.rangePickerPopup,
                     },
                 }}
                 getPopupContainer={(trigger) =>

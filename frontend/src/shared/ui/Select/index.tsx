@@ -11,6 +11,8 @@ export type SelectProps<
     shouldClose?: boolean;
 }
 
+const isChrome = /Chrome|CriOS/i.test(navigator.userAgent);
+
 export const Select = <
     ValueType = unknown,
     OptionType extends DefaultOptionType = DefaultOptionType
@@ -22,6 +24,7 @@ export const Select = <
 
     isMobile,
     shouldClose,
+    listHeight,
 
     labelInValue = false,
     allowClear = true,
@@ -32,6 +35,10 @@ export const Select = <
     ...selectProps
 }: SelectProps<ValueType, OptionType>) => {
     const selectRef = useRef<ComponentRef<typeof AntdSelect>>(null);
+
+    const defaultListHeight = isMobile
+        ? isChrome ? 128 : 160
+        : 300;
 
     useEffect(() => {
         if (shouldClose) {
@@ -65,7 +72,7 @@ export const Select = <
             placeholder={placeholder}
             size={size}
 
-            listHeight={isMobile ? 160 : 300}
+            listHeight={listHeight ?? defaultListHeight}
 
             labelInValue={labelInValue}
             allowClear={allowClear}

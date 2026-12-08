@@ -23,8 +23,8 @@
             text-decoration: underline;
         }
     }
-    .input {
-        width: 54px;
+    .inputNumber {
+        width: 64px;
 
         &:global(.ant-input-number-focused) {
             box-shadow: none !important;
@@ -40,14 +40,19 @@
             font-size: 14px;
             line-height: 20px;
         }
-        .input {
-            width: 64px;
-        }
     }
 
     @media (max-width: 577px) {
-        .input {
+        .inputNumber {
             height: 42px;
+            --ant-input-number-input-padding-inline: 0px;
+            --ant-input-number-padding-inline: 0px;
+
+
+            :global(.ant-input-number-input) {
+                width: 34px !important;
+                text-align: center !important;
+            }
 
             :global(.ant-input-number-actions) {
                 width: 30px !important;

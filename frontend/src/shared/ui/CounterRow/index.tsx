@@ -39,7 +39,7 @@ export const CounterRow = ({
                 value={value}
                 inputMode='none'
                 onChange={onChange}
-                className={styles.input}
+                className={styles.inputNumber}
             />
         </div>
     )

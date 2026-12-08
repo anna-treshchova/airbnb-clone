@@ -59,7 +59,7 @@ export const HotelDetailsPage = () => {
     )
 
     return (
-        <div className={styles.hotel}>
+        <div className={styles.hotelDetailsPage}>
             {hotelMedia}
 
             <Container narrow>

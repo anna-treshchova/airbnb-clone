@@ -1,3 +1,17 @@
+@use '@/shared/styles/variables' as *;
+
+.errorBoundary {
+  height: 100dvh;
+
+  &:not(.root) {
+    height: calc(100dvh - $header-mob-hub-collapsed - $bottom-tab-bar-height);
+
+    @media (min-width: 768px) {
+      height: calc(100dvh - $header-tab-expanded);
+    }
+  }
+}
+
 .buttonWrapper {
   max-width: 300px;
   width: 100%;

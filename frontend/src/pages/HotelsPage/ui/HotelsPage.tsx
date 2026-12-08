@@ -43,23 +43,28 @@ export const HotelsPage = () => {
     ), [checkAuth]);
 
     const emptySlot = useMemo(() => (
-        <Fallback
-            variant='empty'
-            title='No places found'
-            description='Try adjusting your search or clearing the filters.'
-        />
+        <div className={styles.fallbackWrapper}>
+            <Fallback
+                variant='empty'
+                title='No places found'
+                description='Try adjusting your search or clearing the filters.'
+            />
+        </div>
     ), [])
 
     const errorSlot = useMemo(() => (
-        <Fallback
-            variant='error'
-            title='Unable to load content'
-            description={GLOBAL_ERROR_MESSAGES[GLOBAL_ERROR_CODES.CRITICAL_DATA_CORRUPTED]}
-        />
+        <div className={styles.fallbackWrapper}>
+            <Fallback
+                variant='error'
+                title='Unable to load content'
+                description={GLOBAL_ERROR_MESSAGES[GLOBAL_ERROR_CODES.CRITICAL_DATA_CORRUPTED]}
+            />
+        </div>
+
     ), [])
 
     return (
-        <div className={styles.hotelsRoot} >
+        <div className={styles.hotelsPage} >
             <RecentSearch />
             <Container>
                 <HotelsContentWrapper>

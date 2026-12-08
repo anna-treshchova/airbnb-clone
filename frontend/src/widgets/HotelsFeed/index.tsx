@@ -38,6 +38,18 @@ type CustomCSSProperties = CSSProperties & {
     '--anchor-scroll-margin-bottom': string;
 };
 
+const DEFAULT_EMPTY_SLOT = (
+    <div className={styles.fallbackWrapper}>
+        <Fallback variant='empty' />
+    </div>
+);
+
+const DEFAULT_ERROR_SLOT = (
+    <div className={styles.fallbackWrapper}>
+        <Fallback variant='error' />
+    </div>
+);
+
 export const HotelsFeed = ({
     hotels,
     variant = 'medium',
@@ -45,8 +57,8 @@ export const HotelsFeed = ({
     isLoading = false,
     hasTopSlot = false,
 
-    emptySlot = <Fallback variant='empty' />,
-    errorSlot = <Fallback variant='error' />,
+    emptySlot = DEFAULT_EMPTY_SLOT,
+    errorSlot = DEFAULT_ERROR_SLOT,
 
     ...listProps
 }: HotelsFeedProps) => {

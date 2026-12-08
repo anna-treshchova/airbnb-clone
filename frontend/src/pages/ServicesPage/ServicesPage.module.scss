@@ -1,0 +1,11 @@
+@use '@/shared/styles/variables' as *;
+
+.servicesPage {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - $header-mob-hub-collapsed - $bottom-tab-bar-height);
+
+  @media (min-width: 768px) {
+   height: calc(100dvh - $header-tab-expanded);
+  }
+}

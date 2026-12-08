@@ -1,3 +1,4 @@
+@use '@/shared/styles/variables' as *;
 @use '@/shared/styles/mixins' as *;
 
 .anchorCandidate {
@@ -21,5 +22,14 @@
     @include layout($is-hub: false) {
       --header-height: 100px;
     }
+  }
+}
+
+.fallbackWrapper {
+  display: flex;
+  height: calc(100dvh - $header-mob-hub-collapsed - $bottom-tab-bar-height);
+
+  @media (min-width: 768px) {
+    height: calc(100dvh - $header-tab-expanded);
   }
 }

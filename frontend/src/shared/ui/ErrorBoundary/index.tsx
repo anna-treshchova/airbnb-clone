@@ -1,15 +1,20 @@
-import {useRouteError, useNavigate, isRouteErrorResponse } from 'react-router';
+import { useRouteError, useNavigate, isRouteErrorResponse } from 'react-router';
 import { Container } from '../Container';
 import { GradientButton } from '../GradientButton';
 import { Fallback } from '../Fallback';
 import styles from './ErrorBoundary.module.scss';
 
-export const ErrorBoundary = () => {
+type ErrorBoundaryProps = {
+    isRoot?: boolean;
+}
+export const ErrorBoundary = ({ isRoot = false }: ErrorBoundaryProps) => {
     const navigate = useNavigate();
     const error = useRouteError();
 
     let title = 'Oops!';
-    let description = 'Something went wrong on our end. Please try refreshing the page or go back.';
+    let description = isRoot
+        ? 'Something went wrong. Please try refreshing the page.'
+        : 'Something went wrong. Please refresh the page or go back.';
 
     if (isRouteErrorResponse(error)) {
         title = String(error.status || 'Oops!');
@@ -21,17 +26,25 @@ export const ErrorBoundary = () => {
         }
     }
 
+    const handleClick = () => {
+        if (isRoot) {
+            window.location.reload();
+        } else {
+            navigate(-1)
+        }
+    }
+
     return (
         <Container>
-            <div>
+            <div className={`${styles.errorBoundary} ${isRoot ? styles.root : ''}`}>
                 <Fallback
                     variant='error'
                     title={title}
                     description={description}
                 >
                     <div className={styles.buttonWrapper}>
-                        <GradientButton onClick={() => navigate(-1)}>
-                            Return to last page
+                        <GradientButton onClick={handleClick}>
+                            {isRoot ? 'Refresh page' : 'Return to last page' }
                         </GradientButton>
                     </div>
                 </Fallback>

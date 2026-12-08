@@ -25,7 +25,6 @@ export const CodeStep = () => {
         handleVerifyCode
     } = actions;
 
-    console.log(isLoading)
     return (
         <div className={styles.codeStep}>
             <h1>Confirm it’s you</h1>

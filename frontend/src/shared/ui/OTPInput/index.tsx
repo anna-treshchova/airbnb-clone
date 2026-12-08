@@ -17,7 +17,7 @@ export const OTPInput = forwardRef<HTMLInputElement, OTPInputProps>(({
     disabled = false,
     isLoading = false,
     onChange,
-    onPasteComplete
+    onPasteComplete,
 }, ref) => {
 
     const isEmpty = value.length === 0;

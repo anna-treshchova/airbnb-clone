@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "userId": "user_16084cf4-ab2f-420f-9f0c-919e1af801f5",
+    "itemId": "hotel_5018101",
+    "createdAt": "2026-12-07T15:53:33.743Z"
+  },
+  {
+    "userId": "user_16084cf4-ab2f-420f-9f0c-919e1af801f5",
+    "itemId": "hotel_5018102",
+    "createdAt": "2026-12-07T15:53:34.597Z"
+  }
+]

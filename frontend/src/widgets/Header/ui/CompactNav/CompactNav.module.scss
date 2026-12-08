@@ -1,7 +1,7 @@
 @use '@/shared/styles/variables' as *;
 @use '@/shared/styles/mixins' as *;
 
-.nav {
+.compactNav {
   display: none;
 
   @media (max-width: 767px) {
@@ -11,7 +11,7 @@
       width: 100%;
       height: 22px;
       z-index: 10;
-      margin-top: 6px;
+      margin-top: 4px;
     }
   }
 }

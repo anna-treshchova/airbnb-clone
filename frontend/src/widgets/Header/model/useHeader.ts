@@ -156,7 +156,9 @@ export const useHeader = (): UseHeaderReturn => {
     ]);
 
     useEffect(() => {
-        if (!isHeaderCollapsed && isWIP && isMobile) {
+        if (!isWIP) return;
+
+        if (!isHeaderCollapsed && isMobile) {
             setHeaderState({ isHeaderCollapsed: true })
         }
     }, [isWIP])

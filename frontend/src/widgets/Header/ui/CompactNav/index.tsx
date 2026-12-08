@@ -4,7 +4,7 @@ import styles from './CompactNav.module.scss';
 
 export const CompactNav = () => {
     return (
-        <nav className={styles.nav}>
+        <nav className={styles.compactNav}>
             {navRoutesConfig.map(route => (
                 <div
                     key={route.id}

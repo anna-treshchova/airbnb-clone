@@ -2,7 +2,7 @@
 
 .fallback {
   width: 100%;
-  height: calc(100dvh - $header-mob-hub-collapsed);
+  height: calc(100dvh - $header-mob-hub-collapsed - $bottom-tab-bar-height);
   display: flex;
   flex-direction: column;
   align-items: center;

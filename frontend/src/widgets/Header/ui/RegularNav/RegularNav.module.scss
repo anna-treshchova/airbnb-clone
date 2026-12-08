@@ -1,7 +1,7 @@
 @use '@/shared/styles/variables' as *;
 @use '@/shared/styles/mixins' as *;
 
-.nav {
+.regularNav {
   position: static;
   display: flex;
   gap: 20px;

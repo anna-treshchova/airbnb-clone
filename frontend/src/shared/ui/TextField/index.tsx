@@ -48,8 +48,8 @@ export const TextField = ({
                     id={id}
                     type='text'
                     placeholder=' '
-                    {...props}
                     disabled={disabled}
+                    {...props}
                 />
                 <label htmlFor={id}>{label}</label>
             </div>

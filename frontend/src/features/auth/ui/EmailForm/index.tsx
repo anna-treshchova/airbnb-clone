@@ -26,11 +26,18 @@ export const EmailForm = () => {
               data-interacted={hasInteracted}
               data-error={!!emailValidationError}
               onSubmit={handleSubmit}
+              noValidate
         >
             <TextField
                 id='email'
                 label='Enter your email address'
+
+                type='email'
+                autoComplete='email'
                 autoCapitalize='none'
+                autoCorrect='off'
+                spellCheck={false}
+
                 value={emailValue}
                 disabled={isLoading}
 

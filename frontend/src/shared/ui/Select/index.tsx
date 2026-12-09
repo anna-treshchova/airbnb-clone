@@ -34,7 +34,6 @@ export const Select = <
 }: SelectProps<ValueType, OptionType>) => {
     const selectRef = useRef<ComponentRef<typeof AntdSelect>>(null);
 
-
     useEffect(() => {
         if (shouldClose) {
             selectRef.current?.blur();

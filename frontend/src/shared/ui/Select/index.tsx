@@ -37,7 +37,7 @@ export const Select = <
     const selectRef = useRef<ComponentRef<typeof AntdSelect>>(null);
 
     const defaultListHeight = isMobile
-        ? isChrome ? 120 : 150
+        ? isChrome ? 120 : 140
         : 300;
 
     useEffect(() => {

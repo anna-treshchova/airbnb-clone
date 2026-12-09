@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "email": "anna.treshchova@gmail.com",
+    "code": "761794",
+    "attempts": 0,
+    "createdAt": "2026-12-09T14:14:45.790Z",
+    "expiresAt": "2026-12-09T14:19:45.790Z"
+  }
+]

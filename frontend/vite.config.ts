@@ -25,7 +25,7 @@ export default defineConfig({
         },
     },
     build: {
-        sourcemap: true,
+        sourcemap: 'inline',
         chunkSizeWarningLimit: 700,
         rollupOptions: {
             output: {

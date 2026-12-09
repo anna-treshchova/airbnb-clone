@@ -30,7 +30,7 @@ export const CodeStep = () => {
             <h1>Confirm it’s you</h1>
 
             <p className={styles.description}>
-                We sent a code to {email}
+                We sent a code to <span>{email}</span>
             </p>
 
             <OTPInput

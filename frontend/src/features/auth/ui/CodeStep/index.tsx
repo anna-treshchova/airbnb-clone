@@ -30,7 +30,7 @@ export const CodeStep = () => {
             <h1>Confirm it’s you</h1>
 
             <p className={styles.description}>
-                We sent a code to {email}
+                We sent a code to <span>{email}</span>
             </p>
 
             <OTPInput
@@ -63,25 +63,3 @@ export const CodeStep = () => {
         </div>
     );
 };
-
-// window.originalRemoveChild = Node.prototype.removeChild;
-//
-//
-//
-// Node.prototype.removeChild = function (child) {
-//
-// if (child.parentNode !== this) {
-//
-// console.log('Parent:', this);
-//
-// console.log('Child:', child);
-//
-// console.log('Actual parent:', child.parentNode);
-//
-//
-//
-// console.trace('Invalid removeChild');
-//
-// debugger;
-//
-// }

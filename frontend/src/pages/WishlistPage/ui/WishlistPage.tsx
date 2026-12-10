@@ -48,6 +48,7 @@ export const WishlistPage = () => {
                 <HotelsFeed
                     hotels={wishlistItems}
                     isLoading={isInitialLoading}
+                    skeletonCount={2}
                     emptySlot={emptySlot}
                     cardImageSizeVariant='wideCard'
                     renderWishlistButton={renderToggleWishlistButton}

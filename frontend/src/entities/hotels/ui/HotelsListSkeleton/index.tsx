@@ -7,19 +7,26 @@ import { HotelCardSkeleton } from '../HotelCardSkeleton';
 
 interface HotelsListSkeletonProps {
     variant?: ColLayoutVariant;
+    skeletonCount?: number;
 }
 
-export const HotelsListSkeleton = ({ variant = 'medium' }: HotelsListSkeletonProps) => {
+export const HotelsListSkeleton = ({
+   variant = 'medium',
+   skeletonCount
+}: HotelsListSkeletonProps) => {
     const { colSpan, aboveTheFoldCount } = useColSpan(variant);
-    const { count, top } = getScrollRestorationMeta() || {};
 
-    if (count === 0) return null;
+    const scrollMeta = skeletonCount ? null : getScrollRestorationMeta();
 
-    const skeletonsCount = count ?? aboveTheFoldCount;
-    const skeletons = Array.from({ length: skeletonsCount });
+    const finalCount = skeletonCount ?? scrollMeta?.count ?? aboveTheFoldCount;
+    const marginTop = scrollMeta?.top;
+
+    if (finalCount === 0) return null;
+
+    const skeletons = Array.from({ length: finalCount });
 
     return (
-        <div style={top ? { marginTop: `${top}px` } : {}}>
+        <div style={{ marginTop: marginTop || undefined }}>
             <Row gutter={16}>
                 {skeletons.map((_, index) => (
                     <Col key={index} span={colSpan}>

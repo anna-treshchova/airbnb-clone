@@ -18,6 +18,7 @@ import styles from './HotelsFeed.module.scss';
 type HotelsFeedProps = {
     hotels: Hotel[] | undefined;
     variant?: ColLayoutVariant;
+    skeletonCount?: number;
 
     isLoading?: boolean;
     hasTopSlot?: boolean;
@@ -53,6 +54,7 @@ const DEFAULT_ERROR_SLOT = (
 export const HotelsFeed = ({
     hotels,
     variant = 'medium',
+    skeletonCount,
 
     isLoading = false,
     hasTopSlot = false,
@@ -91,7 +93,7 @@ export const HotelsFeed = ({
 
 
     if (isLoading) {
-        return <HotelsListSkeleton variant={variant} />
+        return <HotelsListSkeleton variant={variant} skeletonCount={skeletonCount} />
     }
 
     if (!hotels) return errorSlot;

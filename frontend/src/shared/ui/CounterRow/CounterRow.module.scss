@@ -1,0 +1,68 @@
+@use '@/shared/styles/variables' as *;
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    .content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .label {
+        font-weight: 600;
+        font-size: 14px;
+    }
+    .description {
+        color: #797979;
+        font-size: 12px;
+        line-height: 18px;
+        font-weight: 300;
+
+        &.underline {
+            text-decoration: underline;
+        }
+    }
+    .inputNumber {
+        width: 64px;
+
+        &:global(.ant-input-number-focused) {
+            box-shadow: none !important;
+        }
+    }
+
+    @media (min-width: 400px) {
+        .label {
+            font-size: 16px;
+            line-height: 26px;
+        }
+        .description {
+            font-size: 14px;
+            line-height: 20px;
+        }
+    }
+
+    @media (max-width: 577px) {
+        .inputNumber {
+            height: 42px;
+            --ant-input-number-input-padding-inline: 0px;
+            --ant-input-number-padding-inline: 0px;
+
+
+            :global(.ant-input-number-input) {
+                width: 34px !important;
+                text-align: center !important;
+            }
+
+            :global(.ant-input-number-actions) {
+                width: 30px !important;
+                opacity: 1 !important;
+            }
+
+            :global(.ant-input-number-action svg) {
+                width: 8px !important;
+                height: 8px !important;
+            }
+        }
+    }
+}

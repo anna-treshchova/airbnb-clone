@@ -1,0 +1,72 @@
+.overlay {
+  position: fixed;
+  display: flex;
+  align-items: flex-end;
+  inset: 0;
+  background-color: rgba(0,0,0,0.35);
+  z-index: 1000;
+
+  &[data-animation='entering'] {
+    animation: fadeIn .1s cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+
+  &[data-animation='exiting'] {
+    animation: fadeOut .1s cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+}
+
+.window {
+  width: 100%;
+  height: calc(100dvh - 20px);
+  background-color: #ffffff;
+  border-radius: 32px 32px 0 0;
+
+  .overlay[data-animation='entering'] & {
+    animation: slideUp 0.45s cubic-bezier(0.05, 1.05, 0.55, 1) both;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 64px;
+  padding-inline: 16px;
+  &.between {
+    justify-content: space-between;
+  }
+}
+
+.content {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 768px) {
+  .overlay {
+    justify-content: center;
+    align-items: center;
+  }
+
+  .window {
+    width: 480px;
+    height: auto;
+    border-radius: 32px;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); }
+  to { transform: translateY(0); }
+}

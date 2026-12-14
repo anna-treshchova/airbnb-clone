@@ -1,0 +1,75 @@
+.button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  color: #222222;
+}
+
+.solid {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  background-color: #ffffff;
+}
+
+.glass {
+  background-color: rgba(255, 255, 255, 0.58);
+}
+
+.ghost {
+  background-color: transparent;
+}
+
+.sm {
+  width: 24px;
+  height: 24px;
+}
+
+.md {
+  width: 32px;
+  height: 32px;
+}
+
+.lg {
+  width: 40px;
+  height: 40px;
+}
+
+.hover-bg {
+  transition: background-color .2s ease-out;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: #f7f7f7;
+    }
+  }
+
+  &:active {
+    background-color: #efefef;
+  }
+}
+
+.hover-scale {
+  transition: transform .2s ease-out;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+  &:active {
+    transform: scale(1.1);
+  }
+}
+
+
+.hover-default {
+  transition: transform .2s ease-out;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: scale(0.97);
+    }
+  }
+  &:active {
+    transform: scale(0.97);
+  }
+}

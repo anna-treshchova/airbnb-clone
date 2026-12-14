@@ -1,0 +1,26 @@
+@use 'fonts';
+@use 'reset';
+@use '@/shared/styles/variables' as *;
+
+html, body {
+  min-height: 100dvh;
+}
+
+body {
+  min-width: 320px;
+  font-family: $font-family;
+  background-color: $color-primary-100;
+  color: $color-text;
+}
+
+input[chrome-autofilled] {
+  background-color: transparent !important;
+  color: #222222 !important;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  transition: background-color 600000s step-end, color 600000s step-end;
+  -webkit-text-fill-color: #222222 !important;
+}
